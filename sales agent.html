@@ -3,11 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sale Agent</title>
+
+<style> 
+
+    .sale-page {
+color: rgb(19, 14, 8);
+background-color: #15181f;
+font-family: Arial, sans-serif;
+padding: 20px;
+margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: justify;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: black;
+    font-weight: bold;
+    
+    }
+
+.sale-page h1 {
+    text-transform: uppercase;
+    text-align: center;
+    background-color: rgb(234, 234, 20);
+    padding: 10px;
+    border-radius: 20px;
+   }
+
+.sale-page h2 {
+    text-align: center;
+    padding: 10px;
+background-color: rgb(179, 101, 101);
+border-radius: 12px;
+box-shadow: 0 4px 6px rgba(25, 6, 6, 0.1);
+   }
+
+   .sale-page form {
+    display: flex;
+    flex-direction: column ;
+    gap: 15px;
+    background-color: #093366;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: auto;
+   }
+
+.colse-page {
+    background-color: #4c79d3;
+    cursor: pointer;
+    padding: 8px;
+    
+}
+
+
+
+
+
+
+
+
+</style>
 </head>
-<body>
-    <div>
-<h1>sales agent</h1>
+<body class="sale-page">
+ <div class="main-layerout">
+<div class="form-section"></div>
+<h1>sale agent</h1>
+
 <h2>sell products</h2>
 
 <form>
@@ -30,14 +96,54 @@
 <select>
 <option>kampala town</option>
 <option>kansanga</option>
-
-
-<button type="submit">sell</button>
 </select>
+<button type="submit">sell</button>
 </form>
 
-<button class="colse-page">close</button>
+<button class="colse-page" onclick="gohome()">close</button>
 
 </div>
+
+<!-- <div class="image section">
+
+<div class="image card" onclick="selectProduct('beans')">
+<img src="" height="200" width="300" alt="beans" >
+<p>beans</p>
+</div>
+
+<div class="image card" onclick="selectProduct('Grainmaize')">
+<img src="" height="200" width="300" alt="Grainmaize" >
+<p>Grainmaize</p>
+</div>
+
+<div class="image card" onclick="selectProduct('cowpeas')">
+<img src="cowpeas.webp.jpg" width="200" height="300" alt="cowpeas" >
+<p>Cowpeas</p>
+</div>
+
+<div class="image card" onclick="selectProduct('G-nut')">
+<img src="" width="200" height="300" alt="G-nut" >
+<p>G-nut</p>
+</div>
+
+<div class="image card" onclick="selectProduct('Soybean')">
+<img src="" width="200" height="300" alt="Soybean" >
+<p>Soybean</p>
+</div>
+
+
+
+</div> -->
+
+<script>
+    function gohome() {
+        window.location.href = "index.html";
+    }
+function selectProduct(Name) {
+    document.getElementById("produce").value = Name;
+}
+
+</script>
+
 </body>
 </html>

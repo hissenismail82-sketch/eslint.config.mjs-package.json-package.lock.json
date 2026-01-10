@@ -1,48 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <title>Manager Dashboard</title>
+
+
+  <style>
+   
+    body.manager-page {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1f1f26, #2c2c34);
+      color: #fff;
+    }
+
+    h1, h2 {
+      margin: 0;
+    }
+
+    button {
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .login-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .login-box {
+      background: #2c2c34;
+      padding: 40px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      color: #ffcc80;
+    }
+
+    .login-box h2 {
+      color: #d4af37;
+      margin-bottom: 25px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+      background-color: #3a3a45;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .login-box button {
+      padding: 12px 25px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      margin: 5px;
+      font-size: 14px;
+    }
+
+    .login-btn {
+      background-color: #d4af37;
+      color: #1f1f1f;
+    }
+
+    .login-btn:hover {
+      background-color: #ffc107;
+    }
+
+    .close-btn {
+      background-color: #d9534f;
+      color: #fff;
+    }
+
+    .close-btn:hover {
+      background-color: #c9302c;
+    }
+
+    #errorMsg {
+      margin-top: 10px;
+      color: #ff4d4d;
+      font-size: 13px;
+    }
+    .manager-container {
+      display: none;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .manager-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .manager-header h1 {
+      color: #ffcc80;
+    }
+
+    .manager-header button {
+      background-color: #d9534f;
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .manager-header button:hover {
+      background-color: #c9302c;
+    }
+
+    .form-card {
+      background: #2c2c34;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .form-card h2 {
+      color: #d4af37;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .form-card form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px 20px;
+    }
+
+    .form-card label {
+      color: #ffcc80;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .form-card input,
+    .form-card select {
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      background-color: #3a3a45;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .form-card button[type="submit"] {
+      grid-column: span 2;
+      padding: 12px;
+      background-color: #d4af37;
+      color: #1f1f1f;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .form-card button[type="submit"]:hover {
+      background-color: #ffc107;
+    }
+
+    .dashboard-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #6666c9;
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card i {
+      font-size: 30px;
+      color: #a9a598;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: #946723;
+    }
+
+   
+    @media(max-width:768px) {
+      .form-card form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
 </head>
-<body>
+<body class="manager-page">
 
-<div>
-<h1>manger dasboard</h1>
-<h2>add products</h2>
 
-<form>
-<label>product name</label> 
-<input type="text">
-
-<label>product type</label>
-<input type="text">
-
-<label>product time </label>
-<input type="text">
-
-<label>tonnage </label>
-<input type="text">
-
-<label>Cost ugx</label>
-<input type="number">
-
-<label>Dealer</label>
-<input type="text">
-
-<label>Branch Name</label>
-<select>
-<option>kampala town</option>
-<option>kansanga</option>
-
-<label>selling price</label>
-<input type="number">
-
-<button type="submit">Add products</button>
-</select>
-</form>
-
-<button class="colse-page">close</button>
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <h2>Manager Login</h2>
+    <input type="email" id="managerEmail" placeholder="Email">
+    <input type="password" id="managerPassword" placeholder="Password">
+    <div style="display:flex; justify-content: space-between;">
+      <button class="login-btn" onclick="checkLogin()">Login</button>
+      <button class="close-btn" onclick="goHome()">Close</button>
+    </div>
+    <p id="errorMsg"></p>
+  </div>
 </div>
+
+<!-- DASHBOARD CONTENT -->
+<div class="manager-container" id="managerContent">
+  <div class="manager-header">
+    <h1>Manager Dashboard</h1>
+    <button onclick="goHome()">Logout</button>
+  </div>
+
+  <!-- DASHBOARD CARDS -->
+  <div class="dashboard-cards">
+    <div class="card">
+      <i class='bx bxs-box'></i>
+      <h3>Total Products</h3>
+      <p>120</p>
+    </div>
+    <div class="card">
+      <i class='bx bxs-user'></i>
+      <h3>Total Dealers</h3>
+      <p>35📝</p>
+    </div>
+    <div class="card">
+      <i class='bx bxs-dollar-circle'></i>
+      <h3>Revenue</h3>
+      <p>UGX 💰15,000,000</p>
+    </div>
+    <div class="card">
+      <i class='bx bxs-calendar'></i>
+      <h3>Pending Orders</h3>
+      <p>8</p>
+    </div>
+  </div>
+
+  <!-- ADD PRODUCT FORM -->
+  <div class="form-card">
+    <h2>Add New Product</h2>
+    <form>
+      <label>Product Name</label>
+      <input type="text">
+
+      <label>Product Type</label>
+      <input type="text">
+
+      <label>Tonnage (kg)</label>
+      <input type="number">
+
+      <label>Cost💰 (UGX)</label>
+      <input type="number">
+
+      <label>Dealer Name</label>
+      <input type="text">
+
+      <label>Branch</label>
+      <select>
+        <option> kansanga</option>
+        <option>KAMPALA TOWN</option>
+      </select>
+
+      <label>Contact</label>
+      <input type="text">
+
+      <label>Selling Price</label>
+      <input type="number">
+      
+      <label>Date</label>
+      <input type="date">
+
+      <button type="submit">Add Product</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const correctEmail = "manager@example.com";
+  const correctPassword = "12345";
+
+  function checkLogin() {
+    const email = document.getElementById("managerEmail").value;
+    const password = document.getElementById("managerPassword").value;
+    const errorMsg = document.getElementById("errorMsg");
+
+    if(email === correctEmail && password === correctPassword) {
+      document.getElementById("loginOverlay").style.display = "none";
+      document.getElementById("managerContent").style.display = "flex";
+    } else {
+      errorMsg.textContent = "Email or password incorrect!";
+    }
+  }
+
+  function goHome() {
+    window.location.href = "index.html";
+  }
+</script>
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+

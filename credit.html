@@ -3,45 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Credit customer</title>
+
+<style>
+    
+    .customer-page h1 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #222121;
+    font-weight: bold;
+    background-color: rgb(225, 225, 19);
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(43, 22, 22, 0.1);
+    text-transform: uppercase;
+    
+    }
+.customer-page p {
+
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #96c288;
+    font-weight: bold;
+    
+}
+.customer-page {
+ font-family: Arial, sans-serif;
+ background-color: #2b3b4a;
+ color: #a53a3a;
+ padding: 30px;
+ margin: 0;
+ justify-content: center;
+}
+
+
+.stat-grid {
+ display: flex;
+ gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    
+
+}
+
+.stat-card h3 {
+ font-size: 18px;
+color: #362f25;
+margin-bottom: 10px;
+padding: 10px;
+background-color: #9a8c97;
+border-radius: 10px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+font-weight: bold;
+
+}
+
+.stat-card p.stat-value {
+
+ font-weight: bold;
+ color: #ece4ea;
+background-color: #7f99187d;
+padding: 0px 10px;
+border-radius: 8px;
+    font-size: 20px;
+    margin: 0;
+}
+
+
+.dashboard-actions {
+
+ display: flex;
+ justify-content: center;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    background-color: rgb(24, 3, 3);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px;  
+}
+
+.colse-page {
+cursor: pointer;
+border-radius: 8px;
+padding: 8px;
+background-color: aqua;
+}
+
+</style>
+
 </head>
-<body>
-    <div>
-<h1>Deferred payment</h1>
+<body class="customer-page">
+<div customer="dashboard-header">
+<h1>customer panel</h1>
+<p>customer summeries</p>
+</header>
+<section class="stat-grid">
+<div class="stat-card">
+<h3>Total Due Amount</h3>
+<p class="stat-value">UGX 5,000,000</p>
+</div>
+
+<div class="stat-card">
+<h3>Number of Purchases</h3>
+<p class="stat-value">15</p>
+</div>
+
+<div class="stat-card">
+<h3>Last Purchase Date</h3>
+<p class="stat-value">2024-06-15</p>
+</div>
 
 
-<form>
-<label>Name buyer</label> 
-<input type="text">
+<div class="stat-card">
+<h3>Preferred Branch</h3>
+<p class="stat-value">Kampala Town</p>  
+</section>
 
-<label>tonnage </label>
-<input type="text">
-
-<label>amount due</label>
-<input type="number">
-
-<label>sale agents name</label>
-<input type="text">
-
-<label>due date</label>
-<input type="date">
-
-<label>National id</label>
-<input type="number">
-
-<label>contacts</label>
-<input type="number">
-<select>
-<option>kampala town</option>
-<option>kansanga</option>
-
-
-<button type="submit">sell</button>
-</select>
-</form>
-
+<div class="dashboard-actions">
 <button class="colse-page">close</button>
+</div>
+
+<script>
+    function gohome() {
+        window.location.href = "index.html";
+    }
+</script>
 
 </div>
 </body>
 </html>
+
+
